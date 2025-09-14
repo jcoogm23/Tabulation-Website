@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Judging & Scoring System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Judging & Scoring System</h1>
+    <nav>
+      <button onclick="showSection('dashboard')">Dashboard</button>
+      <button onclick="showSection('teams')">Teams</button>
+      <button onclick="showSection('process')">Process</button>
+      <button onclick="showSection('metrics')">Metrics</button>
+    </nav>
+  </header>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="page active">
+    <h2>Dashboard</h2>
+    <div class="winner-box">
+      <h3 id="winnerName">No scores yet</h3>
+      <p id="winnerScore">--</p>
+    </div>
+    <table id="scoreTable">
+      <thead>
+        <tr>
+          <th>Name/Team</th>
+          <th>Scores</th>
+          <th>Total</th>
+          <th>Average</th>
+          <th>Rank</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Teams -->
+  <section id="teams" class="page">
+    <h2>Teams & Participants</h2>
+    <div class="form-box">
+      <input type="text" id="participantName" placeholder="Enter Name/Team">
+      <button onclick="addParticipant()">Add</button>
+    </div>
+    <ul id="participantsList"></ul>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="page">
+    <h2>Scoring Process</h2>
+    <p>Select a participant and give scores for each criterion:</p>
+    <select id="selectParticipant"></select>
+
+    <div class="criteria-box">
+      <label>Performance: <input type="number" id="perfScore" min="0" max="100"></label>
+      <label>Style: <input type="number" id="styleScore" min="0" max="100"></label>
+      <label>Creativity: <input type="number" id="creativityScore" min="0" max="100"></label>
+    </div>
+    <button onclick="addCriteriaScores()">Submit Scores</button>
+
+    <div class="logs">
+      <h3>Score Logs</h3>
+      <ul id="logsList"></ul>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <section id="metrics" class="page">
+    <h2>Metrics</h2>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <h3>Total Participants</h3>
+        <p id="metricParticipants">0</p>
+      </div>
+      <div class="metric-card">
+        <h3>Total Scores Submitted</h3>
+        <p id="metricScores">0</p>
+      </div>
+      <div class="metric-card">
+        <h3>Highest Score</h3>
+        <p id="metricHighest">--</p>
+      </div>
+      <div class="metric-card">
+        <h3>Lowest Score</h3>
+        <p id="metricLowest">--</p>
+      </div>
+      <div class="metric-card">
+        <h3>Average Score</h3>
+        <p id="metricAverage">--</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
